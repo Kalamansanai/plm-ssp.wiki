@@ -17,11 +17,11 @@ There are 2 main types of Tasks:
  - Kit task: given a set of templates, determine and report the state of the physical object associated with each template
  - QA task: determine the state of a single physical object
 
-### Streaming
+## Streaming
 
 Streaming involves forwarding the video streams captured by Detectors to clients. This is done through the backend instead of using a direct Detector <-> client connection. This allows for the Detector logic to remain simple. We rely on the SignalR library to broadcast data to clients which are subscribed to a particular set of data. Camera frames can be accompanied by additional information, which the client can overlay on the video output.
  
-### Monitoring 
+## Monitoring 
 
 Monitoring ~ performing a `Task`
 

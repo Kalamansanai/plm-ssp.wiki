@@ -4,6 +4,8 @@
 
 Monitoring involves running a computer vision algorithm on camera frames captured by a Detector. This algorithm is run by the `Processor`, which is a separate, long-running Python process. This process is started up alongside the main backend application. Inter-process communication between the backend and the `Processor` is implemented using Unix sockets. The `Processor` performs no business logic, to avoid business logic fragmentation between the backend and other processes.
 
+### Protocol
+
 Communication between the backend and the `Processor` is implemented using an Unix socket, which provides a byte stream (if using SOCK_STREAM) between the two processes. Unix sockets are supported on major platforms, including newer versions of Windows 10. Because message boundaries are not preserved, packets must be laid out in a way that the receiver can read the packet in small increments, and know exactly how many bytes to read each time. For example: 
  - the format of each packet is well defined, and the ordering of fields in packets is fixed
  - integers are 4 bytes wide

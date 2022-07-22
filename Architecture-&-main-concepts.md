@@ -27,7 +27,7 @@ Monitoring ~ performing a `Task`
 
 Monitoring involves running a computer vision algorithm on camera frames captured by a Detector. This algorithm is run by the `Processor`, which is a separate, long-running Python process. This process is started up alongside the main backend application. Inter-process communication between the backend and the `Processor` is implemented using Unix sockets. The `Processor` performs no business logic, to avoid business logic fragmentation between the backend and other processes.
 
-### Monitoring pipeline:
+### Monitoring pipeline
 
 1. Backend receives a `StartMonitoring(location_id, task_id)` request 
 2. Backend makes sure that all preconditions are met (e.g. Location exists with a working Detector attached to it, Task exists, etc.)

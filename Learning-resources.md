@@ -1,3 +1,7 @@
+## General
+
+- [The Missing Semester of Your CS Education](https://missing.csail.mit.edu/)
+
 ## Git
 
 - [Missing Semester git lecture](https://www.youtube.com/watch?v=2sjqTHE0zok)

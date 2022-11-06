@@ -1,0 +1,23 @@
+## Git
+
+- [Missing Semester git lecture](https://www.youtube.com/watch?v=2sjqTHE0zok)
+- [Pro Git book](https://git-scm.com/book/en/v2)
+
+## Backend
+
+### Domain driven design
+ 
+ - [Domain Driven Design Quickly book](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/7a206103-9964-4de3-832f-91c478be92a6/DomainDrivenDesignQuicklyOnline.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20221028%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20221028T073516Z&X-Amz-Expires=86400&X-Amz-Signature=24f2796e067df0ad17cd3b551ee728f35f1af37fb244e38769575605d3531086&X-Amz-SignedHeaders=host&response-content-disposition=filename%3D%22DomainDrivenDesignQuicklyOnline.pdf%22&x-id=GetObject)
+ - [DDD-NoDuplicates](https://github.com/ardalis/DDD-NoDuplicates/): Some design approaches to enforcing a business rule requiring no duplicates
+
+### Libraries
+
+ - [FastEndpoints](https://fast-endpoints.com/): a developer-friendly wrapper around .NET6 Minimal APIs
+ - [FluentResults](https://github.com/altmann/FluentResults): provides a Result object that can indicate a success or a failure
+ - [Specification](https://github.com/ardalis/Specification): implementation of the Specification pattern
+
+### Videos
+
+ - [domain driven refactoring](https://www.youtube.com/watch?reload=9&v=IqB8nVPCS64&list=LL&index=14)
+ - [vertical slice architecture](https://www.youtube.com/watch?v=SUiWfhAhgQw)
+ - [channel covering various c# topics](https://www.youtube.com/c/Elfocrash)

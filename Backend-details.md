@@ -1,5 +1,3 @@
-# Backend details
-
 ## Full entity diagram
 
 ```mermaid

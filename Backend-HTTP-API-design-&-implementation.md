@@ -31,7 +31,7 @@ Imagine if endpoint X returns a JSON object containing an array of error descrip
 
 ## Current implementation
 
-The following section describes how we currently handle API responses, but this might not be 100% optimal.
+The following section describes how we currently handle API responses. This might not be 100% optimal and we might need to extend it later.
 
 ### Success
 

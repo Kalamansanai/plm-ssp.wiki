@@ -68,7 +68,11 @@ For domain errors, it's a bit more complicated. In any given function, you have 
 
 These approaches can be combined and there are advantages to both. I (rg) personally prefer using the Result pattern exclusively, because then the function signature always encapsulates every possible response. With an API that uses exceptions, if you want to find out what types of exceptions a function might throw, the function signature is of no help, so unless the function documentation is proper (and up to date!), you need to know its implementation details (AND possibly the implementation details of all functions it calls!). Exceptions thus present a HIDDEN part of the API definition.
 
-*Imagine a function `GetAddressOfUser(userid) -> ???` that returns the address of the user stored in the database, identified by `userid`. It's clear that the return value in case of success should be `Address`. If we can't get the address for a given userid, there might be several possible reasons for that, and we'd like to let the caller know what the reason for the error was (database is unreachable / user doesn't exist / user does exist, but without an address). You could argue that not all of these are "exceptional" circumstances.*
+Imagine a function `GetAddressOfUser(userid) -> ???` that returns the address of the user stored in the database, identified by `userid`. It's clear that the return value in case of success should be `Address`. If we can't get the address for a given userid, there might be several possible reasons for that, and we'd like to let the caller know what the reason for the error was (database is unreachable / user doesn't exist / user does exist, but without an address). You could argue that not all of these are "exceptional" circumstances.
+
+Relevant article: [Exceptions for flow control](https://enterprisecraftsmanship.com/posts/exceptions-for-flow-control/)
+***
+
 
 I plan to mainly use the Result pattern for indicating errors in the domain layer for the reasons described above. If a function in the domain layer calls an API that uses exceptions, I plan on wrapping the function in a try-catch block and converting any catched exception to a Result error variant (similar to how it's currently done in `DetectorHttpConnection`). 
 

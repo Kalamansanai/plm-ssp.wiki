@@ -35,15 +35,35 @@ The following section describes how we currently handle API error responses, but
 
 Our API currently has 2 different classifications for 400 Bad Request responses:
  - validation error: the format of the client request was correct, the types were correct, but the values were invalid
- - domain error: the client request was valid, but the requested action could not be executed because of a domain logic does not allow it
+ - domain error: the client request was valid, but the requested action could not be executed because the business / domain logic does not allow it
 
 In both cases, a JSON object containing the status code (probably unnecessary), a general description referring to our classification, and a list of errors is returned.
 
 The 500 Internal Server Error is also a generic status code because an "internal server error" might mean a lot of things. In a real life scenario, we might consider not including the list of errors in this case, as it may be a security concern.
 
-##### dsfjlkdfs
+#### ApiExceptionMiddleware
 
-##### fdfs
+`ApiExceptionMiddleware` is a middleware in the response pipeline. It catches any exceptions that were thrown during the handling of the request, and constructs a JSON object describing why the exception occurred. This JSON will be sent back in the response body. 
+
+If there were no exceptions, the middleware does nothing and passes the response through. 
+
+We generally want to avoid sending a 400 Bad Request "manually" from a request handler, because we'd have to replicate the JSON structure the ApiExceptionMiddleware creates. 
+
+If a validation error occurred, we should instead throw a ValidationFailureException containing the error description, or preferably use the [built-in FastEndpoints error handling functions](https://fast-endpoints.com/docs/validation#application-logic-validation), which throw a ValidationFailureException under the hood.
+
+For domain errors, it's a bit more complicated. In any given function, you have 2 (that I know of) main ways of indicating to the caller that an "error" happened:
+ - Result pattern: originates from functional programming languages. The function either returns a value, or something that represents an error. The return type can be something like `Result<T, E>`, where T is the type of the success value, and E the error value. If the caller wants to access the success value, it should also handle the error value.
+ - exceptions: the function throws an exception when an error happens. The caller (or anyone above in the call stack) may catch the exception.
+ - (for unrecoverable errors, you might also just end the execution of the program, but this doesn't really count here)
+
+There are advantages to both approaches. I (rg) personally prefer using the Result pattern because the function signature encapsulates every possible response. With an API that uses exceptions, if you want to find out what types of exceptions a function might throw, the function signature is of no help, so unless the function documentation is proper (and up to date!), you need to know its implementation details (AND possibly the implementation details of all functions it calls!). Exceptions thus present a HIDDEN part of the API definition.
+
+There's also the argument against exceptions that not all errors are "exceptions". For example, imagine a function `GetAddressOfUser(userid)` that returns the address of the user stored in the database, identified by `userid`. It's clear that the return value in case of success should be `Address`. If we can't get the address for a given userid, there might be several possible reasons for that (database is unreachable / user doesn't exist / user does exist, but without an address), not all of which are "exceptional".              
+
+
+
+
+
 
 
 

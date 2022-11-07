@@ -56,9 +56,35 @@ For domain errors, it's a bit more complicated. In any given function, you have 
  - exceptions: the function throws an exception when an error happens. The caller (or anyone above in the call stack) may catch the exception.
  - (for unrecoverable errors, you might also just end the execution of the program, but this doesn't really count here)
 
-There are advantages to both approaches. I (rg) personally prefer using the Result pattern because the function signature encapsulates every possible response. With an API that uses exceptions, if you want to find out what types of exceptions a function might throw, the function signature is of no help, so unless the function documentation is proper (and up to date!), you need to know its implementation details (AND possibly the implementation details of all functions it calls!). Exceptions thus present a HIDDEN part of the API definition.
+These approaches can be combined and there are advantages to both. I (rg) personally prefer using the Result pattern exclusively, because then the function signature always encapsulates every possible response. With an API that uses exceptions, if you want to find out what types of exceptions a function might throw, the function signature is of no help, so unless the function documentation is proper (and up to date!), you need to know its implementation details (AND possibly the implementation details of all functions it calls!). Exceptions thus present a HIDDEN part of the API definition.
 
-There's also the argument against exceptions that not all errors are "exceptions". For example, imagine a function `GetAddressOfUser(userid)` that returns the address of the user stored in the database, identified by `userid`. It's clear that the return value in case of success should be `Address`. If we can't get the address for a given userid, there might be several possible reasons for that (database is unreachable / user doesn't exist / user does exist, but without an address), not all of which are "exceptional".              
+_Imagine a function `GetAddressOfUser(userid) -> ???` that returns the address of the user stored in the database, identified by `userid`. It's clear that the return value in case of success should be `Address`. If we can't get the address for a given userid, there might be several possible reasons for that (database is unreachable / user doesn't exist / user does exist, but without an address). You could argue that not all of these error cases are "exceptional". _
+
+I plan to mainly use the Result pattern for indicating errors in the domain layer for the reasons described above. If a function in the domain layer calls an API that uses exceptions, I plan on wrapping the function in a try-catch block and converting any catched exception to a Result error variant (similar to how it's currently done in `DetectorHttpConnection`). 
+
+Implementation for the Result pattern is provided by the [FluentResults](https://github.com/altmann/FluentResults) package.
+
+The FastEndpoints package uses exceptions internally, and the `ApiExceptionMiddleware` requires an exception to work, so we need a way to convert Result error variants to DomainFailureExceptions. For this purpose, I've extended the Result type with the `Unwrap` method:
+
+```csharp
+    public static T Unwrap<T>(this Result<T> result)
+    {
+        if (result.IsFailed)
+        {
+            throw new DomainFailureException(result.Errors);
+        }
+
+        return result.Value;
+    }
+```
+
+`Unwrap` takes a `Result` and returns the success value if the `Result` is an `Ok` variant. Otherwise, a `DomainFailureException` containing the errors contained by the `Error` variant is thrown. 
+
+I call `Unwrap` in request handlers on the Results returned by the domain layer functions, e.g. in the `Lines/Create` or `Detectors/Command` handlers. We can also call `Unwrap` in the domain layer itself, if an inner domain operation returns a Result with an `Error` variant that the domain layer does not want to or doesn't know how to handle (although this shouldn't be possible).
+
+
+
+        
 
 
 

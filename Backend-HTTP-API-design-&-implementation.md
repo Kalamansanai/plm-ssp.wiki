@@ -29,13 +29,21 @@ For generic error status codes such as 400 Bad Request, we generally want to pro
 
 Imagine if endpoint X returns a JSON object containing an array of error descriptions, while endpoint Y returns the error descriptions in plain text, separated by newlines. In this case, the client needs to know how to handle both types of representations, and to use the appropriate "extractor" for any given response. If the client mistakenly treats the plain text error list as a JSON (or vice-versa), it won't be able to extract the error descriptions.
 
+#### Current implementation
+
+The following section describes how we currently handle API error responses, but this might not be 100% optimal.
+
 Our API currently has 2 different classifications for 400 Bad Request responses:
  - validation error: the format of the client request was correct, the types were correct, but the values were invalid
  - domain error: the client request was valid, but the requested action could not be executed because of a domain logic does not allow it
 
-In both cases, a JSON object containing the status code (probably unnecessary), a general description and a list of errors is returned.
+In both cases, a JSON object containing the status code (probably unnecessary), a general description referring to our classification, and a list of errors is returned.
 
-The 500 Internal Server Error is also a generic status code because an "internal server error" might mean a lot of things. 
+The 500 Internal Server Error is also a generic status code because an "internal server error" might mean a lot of things. In a real life scenario, we might consider not including the list of errors in this case, as it may be a security concern.
+
+##### dsfjlkdfs
+
+##### fdfs
 
 
 

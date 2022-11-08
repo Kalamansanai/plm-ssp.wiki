@@ -20,7 +20,7 @@ A kulcspontok jellemzoen a talca sarkai lesznek, a jobb also sarok kivetelevel. 
 
 Valojaban nem huzzuk ki a talca sarkait a kimeneti kep sarkaiba, mert ez elrontana a keparanyt. Ehelyett a keparanyt megtartjuk. Ehhez egy megfelelo meretu oszlopot a kep jobb oldalan, vagy egy sort a kep aljan kitoltunk feketevel.
 
-A detekcio is a kalibralt kamera kimeneten fut, es a stream is innen szarmazik.
+A detekcio is a kalibralt kamera kimeneten fut, es a stream is innen szarmazik. A template-eket a kalibralt kepen jeloljuk ki.
 
 A tovabbiakban szukseg lehet a kijelolesek modositasara, ha a talca kamerahoz relativ pozicioja megvaltozik. Erre 2 lehetosegunk van:
  - manualis rekalibracio

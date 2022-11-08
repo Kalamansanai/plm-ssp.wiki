@@ -12,7 +12,7 @@ Pl. egy 640x480 kep eseten:
 KP1: (229, 140) -> (0, 0)
 KP2: (58, 380) -> (0, 480)
 KP3: (540, 18) -> (640, 0)
-Ennek eredmenyekepp a KP1 a bal felso sarokba kerul, KP2 a jobb felsobe, KP3 a bal alsoba (a 4. pontra nincs szukseg).
+Ennek eredmenyekepp a KP1 a bal felso sarokba kerul, KP2 a bal alsoba, KP3 a jobb felsobe (a 4. pontra nincs szukseg).
 
 A kulcspontokbol egy transzformacios matrix (tovabbiakban TFM) keszul. 
 

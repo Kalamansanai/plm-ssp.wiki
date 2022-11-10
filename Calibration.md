@@ -6,7 +6,8 @@ Calibration is done for multiple reasons:
    (almost) exact same location on the image as previously, we don't have to manually readjust the
    templates
  - we can stretch out the tray to cover the entire image. This might make sense for a few reasons:
-    - for the stream on the UI, this makes better use of UI space
+    - for the stream on the UI, this makes better use of UI space (we only care about the tray,
+      not about the surrounding area)
     - templates will always be aligned to the X and Y axis, which is what the detection algorithm
       expects
     - in the future, parts of the image outside the tray won't interfere with object detection
@@ -42,8 +43,9 @@ RPI starts up, reads backend address from config, and registers itself to the ba
  - RPI responds with identification (MAC address and some other irrelevant stuff)
 
 Backend looks up the detector by its MAC address and check if it's attached to a Location:
- - if attached: backend sends location_id to RPI (`LOCATION_ID` command)
-                backend sends tray kpsto RPI (`SET_CALIBRATION_PARAMS` command)
+ - if attached: 
+     - backend sends location_id to RPI (`LOCATION_ID` command)
+     - backend sends tray kps to RPI (`SET_CALIBRATION_PARAMS` command)
  - if not attached: backend orders RPI to read a QR code of a Location (`READ_QR` command)
 
 ### Calibration-related commands:

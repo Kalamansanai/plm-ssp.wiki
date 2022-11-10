@@ -21,12 +21,13 @@ Some details:
    for small movements, it's usable. This is due to treating the transformation as 2D when it's
    actually 3D. We need more parameters (4th keypoint and possibly the distance of the camera
    from the table) to be more accurate
- - all calculation happens on the RPI
-   Advantages:
-    - all related logic is kept on the RPI instead of scattered all over the RPI, backend and
-      frontend. This reduces the need to duplicate the same logic in multiple places
-   Downsides:
-    - the RPI transforms each image when calibration is configured, which may slightly slow down
+ - all calculation and image transformation happens on the RPI
+    - Advantages:
+      - all related transformation logic is kept on the RPI instead of scattered all over the RPI, backend and
+      frontend impl. This reduces the need to duplicate the same logic in multiple places. This is less
+      error-prone and easier to maintain
+    - Downsides:
+      - the RPI transforms each image when calibration is configured, which may slightly slow down
       detection and reduce the stream frame rate
  - implementation is a little messy and its API could be cleaned up. for example, there might be
    traces of an unused, user-defined `margin` parameter. The intention with this was to leave
@@ -44,19 +45,19 @@ RPI starts up, reads backend address from config, and registers itself to the ba
 
 Backend looks up the detector by its MAC address and check if it's attached to a Location:
  - if attached: 
-     - backend sends location_id to RPI (`LOCATION_ID` command)
+     - backend sends location_id to RPI (`LOCATION_ID` command) _(unrelated)_
      - backend sends tray kps to RPI (`SET_CALIBRATION_PARAMS` command)
  - if not attached: backend orders RPI to read a QR code of a Location (`READ_QR` command)
 
 ### Calibration-related commands:
  - `READ_QR()`: 
     - attempt to read QR code until success, or until a location_id is received from the backend
-      (when detector is attached manually on the frontend)
+      (when detector is attached manually on the frontend by a user)
     - when done, call backend endpoints:
-       - `attach_by_mac(location_id, mac)`
-       - `calibrate(location_id, qr_kps)`
+       - `AttachByMac(location_id, mac)` _(unrelated)_
+       - `UpdateCalibrationQRKeyPoints(location_id, qr_kps)`
  - `SET_CALIBRATION_PARAMS(tray_kps)`:
-    - manual calibration
+    - manual calibration, or startup calibration
     - calls `Calibration.configure(tray_kps)`
  - `RECALIBRATE(old_qr_kps, old_tray_kps, new_qr_kps?)`:
     - automatic calibration

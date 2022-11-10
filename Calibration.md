@@ -36,90 +36,90 @@ Some details:
 ### Startup
 
 RPI starts up, reads backend address from config, and registers itself to the backend:
- - RPI says HELLO
- - backend says HELLO
- - backend says SEND_IDENTIFICATION
+ - RPI says `HELLO`
+ - backend says `HELLO`
+ - backend says `SEND_IDENTIFICATION`
  - RPI responds with identification (MAC address and some other irrelevant stuff)
 
 Backend looks up the detector by its MAC address and check if it's attached to a Location:
- - if attached: backend sends location_id to RPI (LOCATION_ID command)
-                backend sends tray coords to RPI (SET_CALIBRATION_PARAMS)
- - if not attached: backend orders RPI to read a QR code of a Location (READ_QR command)
+ - if attached: backend sends location_id to RPI (`LOCATION_ID` command)
+                backend sends tray kpsto RPI (`SET_CALIBRATION_PARAMS` command)
+ - if not attached: backend orders RPI to read a QR code of a Location (`READ_QR` command)
 
 ### Calibration-related commands:
- - READ_QR(): 
+ - `READ_QR()`: 
     - attempt to read QR code until success, or until a location_id is received from the backend
       (when detector is attached manually on the frontend)
     - when done, call backend endpoints:
-       - attach_by_mac(location_id, mac)
-       - calibrate(location_id, qr_kps)
- - SET_CALIBRATION_PARAMS(tray_kps):
+       - `attach_by_mac(location_id, mac)`
+       - `calibrate(location_id, qr_kps)`
+ - `SET_CALIBRATION_PARAMS(tray_kps)`:
     - manual calibration
-    - calls Calibration.configure(tray_kps)
- - RECALIBRATE(old_qr_kps, old_tray_kps, new_qr_kps?):
+    - calls `Calibration.configure(tray_kps)`
+ - `RECALIBRATE(old_qr_kps, old_tray_kps, new_qr_kps?)`:
     - automatic calibration
     - if new_qr_kps is not given, try to read a QR code with a 5 second timeout. If no valid QR
       code is found before the timeout ends, return with an error. Otherwise, set new_qr_kps to the
       new QR keypoints
-    - calls Calibration.recalibrate(old_qr_kps, new_qr_kps, old_tray_kps) to get adjusted_tray_kps
-    - calls Calibration.configure(adjusted_tray_kps)
+    - calls `Calibration.recalibrate(old_qr_kps, new_qr_kps, old_tray_kps)` to get adjusted_tray_kps
+    - calls `Calibration.configure(adjusted_tray_kps)`
     - sends the new_qr_kps and adjusted_qr_kps to the backend
- - GET_CALIBRATION_PREVIEW(tray_kps):
+ - `GET_CALIBRATION_PREVIEW(tray_kps)`:
     - always uses a new, single-use Calibration instance! 
-    - calls Calibration.configure(tray_kps)
+    - calls `Calibration.configure(tray_kps)`
     - sends a raw image back to the backend
     - sends a calibrated image (using the single-use Calibration instance) back to the backend
 
 ### Implementation:
  - singleton Calibration class; all modules which want to use calibrated images (stream, detection,
    snapshot) use the same Calibration instance
- - cv2.getAffineTransform(...) takes 2 sets of 3 keypoints and calculates the transformation matrix
+ - `cv2.getAffineTransform(...)` takes 2 sets of 3 keypoints and calculates the transformation matrix
    (TFM) that transforms pX in the first set to pX in the second set
- - cv2.warpAffine(...) can be used to transform an image using a TFM to an image with the same
+ - `cv2.warpAffine(...)` can be used to transform an image using a TFM to an image with the same
    dimensions. Parts of the output image which do not appear (out of bounds) on the input image are
    blacked out
  - aspect ratio of the tray is kept. The aspect ratio of the tray can be calculated from its
    keypoints
 
 #### Calibration API
- - reset(): resets the Calibration instance.
- - configure(tray_kps): calculates the TFM that transforms the tray on the image (indicated by
+ - `reset()`: resets the Calibration instance.
+ - `configure(tray_kps)`: calculates the TFM that transforms the tray on the image (indicated by
    tray_kps) to cover the entire screen, while keeping the aspect ratio. This TFM will be used to
    transform the camera image.
    Upper left corner of the tray is assigned to (0, 0) on the output image. Leftover rectangular
    space either on the right side or the bottom of the image will be set to black. 
- - get_instance(): static function. gets the singleton Calibration instance.
- - recalibrate(old_qr_kps, new_qr_kps, tray_kps): static function. Calculates the TFM that
+ - `get_instance()`: static function. gets the singleton Calibration instance.
+ - `recalibrate(old_qr_kps, new_qr_kps, tray_kps)`: static function. Calculates the TFM that
    transforms old_qr_kps to new_qr_kps. It then uses the applies the TFM on tray_kps to get
-   adjusted_tray_kps. It then calls configure(adjusted_tray_kps).
- - transform(img): if the instance is uninitialized or reset, return the raw image. Otherwise,
+   adjusted_tray_kps. It then calls `configure(adjusted_tray_kps)`.
+ - `transform(img)`: if the instance is uninitialized or reset, return the raw image. Otherwise,
    apply the TFM on the image to transform the image, and return it
 
 ## Backend
 
 ### RPI-facing HTTP API:
- - UpdateCalibrationQRKeyPoints(location_id, qr_kps):
+ - `UpdateCalibrationQRKeyPoints(location_id, qr_kps)`:
     - if no previous tray kps was stored for the Location, it saves the QR kps for the Location
     - if there previously were QR kps and tray kps, the new QR kps are NOT saved (???), and
-      RECALIBRATE is called on the RPI attached to the location_id
+      `RECALIBRATE` is called on the RPI attached to the location_id
 
 ### Frontend-facing HTTP API:
- - GetInitialCalibrationData(detector_id):
+ - `GetInitialCalibrationData(detector_id)`:
     - called when navigating to the Calibration screen
     - if there are tray_kps saved for the Location the Detector is attached to, calls
-      GET_CALIBRATION_PREVIEW with the saved tray_kps as input
- - UpdateCalibrationTrayKeyPoints(detector_id, tray_kps):
-    - called when clicking [Apply] on the calibration Screen
+      `GET_CALIBRATION_PREVIEW` with the saved tray_kps as input
+ - `UpdateCalibrationTrayKeyPoints(detector_id, tray_kps)`:
+    - called when clicking `[Apply]` on the calibration Screen
     - the tray_kps of the Location the Detector is attached to are updated
-    - SET_CALIBRATION_PARAMS is called with the tray_kps as input
- - RequestAutoCalibrationParams(detector_id):
-    - TODO: called when clicking [Recalibrate] on the Calibration screen
-    - calls RECALIBRATE with the stored old_qr_kps and tray_kps, and no new_qr_kps
+    - `SET_CALIBRATION_PARAMS` is called with the tray_kps as input
+ - `RequestAutoCalibrationParams(detector_id)`:
+    - called when clicking `[Recalibrate]` on the Calibration screen
+    - calls `RECALIBRATE` with the stored old_qr_kps and tray_kps, and no new_qr_kps
     - saves the new_qr_kps and adjusted_qr_kps
     - sends adjusted_qr_kps to frontend
- - RequestCalibrationPreview(detector_id, tray_kps):
-    - TODO: called when clicking [Preview] on the Calibration screen
-    - calls GET_CALIBRATION_PREVIEW with tray_kps as input
+ - `RequestCalibrationPreview(detector_id, tray_kps)`:
+    - called when clicking `[Preview]` on the Calibration screen
+    - calls `GET_CALIBRATION_PREVIEW` with tray_kps as input
     - sends the raw snapshot and calibrated snapshot to the frontend
 
 ## Frontend

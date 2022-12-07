@@ -35,9 +35,9 @@
 
 ### Libraries & stuff
 
- - [React Router](https://reactrouter.com/en/main)
- - [Material UI](https://mui.com/material-ui/getting-started/overview/)
- - [Vite](https://vitejs.dev/)
+ - [React Router](https://reactrouter.com/en/main): client-side routing library. We're using features introduced in version 6.4
+ - [Material UI](https://mui.com/material-ui/getting-started/overview/): component library implementing Google's Material Design, with some nice customizability features
+ - [Vite](https://vitejs.dev/): JavaScript bundler
 
 ### Fun
 

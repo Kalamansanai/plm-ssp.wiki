@@ -25,3 +25,14 @@
  - [domain driven refactoring](https://www.youtube.com/watch?reload=9&v=IqB8nVPCS64&list=LL&index=14)
  - [vertical slice architecture](https://www.youtube.com/watch?v=SUiWfhAhgQw)
  - [channel covering various c# topics](https://www.youtube.com/c/Elfocrash)
+
+## Frontend
+
+ - ["fullstackopen 2022" React course](https://fullstackopen.com/en/): Free & React-focused full-stack development course by the University of Helsinki (other courses at [https://www.mooc.fi](https://www.mooc.fi)). Very good.
+ - [Official React documentation](https://beta.reactjs.org/): also very good
+ - [Just JavaScript](https://justjavascript.com/): An intermediate level, paid JS course by one of the core React team members. rg: 
+
+### Fun
+
+ - [Wat](https://www.destroyallsoftware.com/talks/wat)
+ - [JavaScript for the Haters](https://www.youtube.com/watch?v=aXOChLn5ZdQ) 

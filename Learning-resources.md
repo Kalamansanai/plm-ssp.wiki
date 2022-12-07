@@ -30,7 +30,7 @@
 
  - ["fullstackopen 2022" React course](https://fullstackopen.com/en/): Free & React-focused full-stack development course by the University of Helsinki (other courses at [https://www.mooc.fi](https://www.mooc.fi)). Very good.
  - [Official React documentation](https://beta.reactjs.org/): also very good
- - [Just JavaScript](https://justjavascript.com/): An intermediate level, paid JS course by one of the core React team members. rg: I bought this a while ago but it's not exactly easy to share. You can DM me on Slack for a link that lasts 24 hours
+ - [Just JavaScript](https://justjavascript.com/): An intermediate level, paid JS course by one of the core React team members. _rg: I bought this a while ago but it's not exactly easy to share. You can DM me on Slack for a link that lasts 24 hours_
  - [Official TypeScript documentation](https://www.typescriptlang.org/docs/handbook/)
 
 ### Libraries & stuff

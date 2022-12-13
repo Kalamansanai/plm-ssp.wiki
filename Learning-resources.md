@@ -32,10 +32,12 @@
  - [Official React documentation](https://beta.reactjs.org/): also very good
  - [Just JavaScript](https://justjavascript.com/): An intermediate level, paid JS course by one of the core React team members. _rg: I bought this a while ago but it's not exactly easy to share. You can DM me on Slack for a link that lasts 24 hours_
  - [Official TypeScript documentation](https://www.typescriptlang.org/docs/handbook/)
+ - [Flexbox Froggy](https://flexboxfroggy.com/): learn flexbox concepts interactively
+ - [CSSTricks Flexbox guide](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
 
 ### Libraries & stuff
 
- - [React Router](https://reactrouter.com/en/main): client-side routing library. We're using features introduced in version 6.4
+ - [React Router](https://reactrouter.com/en/main): client-side routing library. We're using features introduced in version 6.4. Official tutorial: https://reactrouter.com/en/main/start/tutorial
  - [Material UI](https://mui.com/material-ui/getting-started/overview/): component library implementing Google's Material Design, with some nice customizability features
  - [Vite](https://vitejs.dev/): JavaScript bundler
 

@@ -1,7 +1,7 @@
 - General
     - [Frontend wireframes](./New-frontend-wireframes)
     - [Learning resources](./Learning-resources)
-    - [Frontend flexbox](./frontend-flexbox)
+    - [Frontend flexbox](./Frontend-flexbox)
 
 - Backend
     - [Backend details](./Backend-details)

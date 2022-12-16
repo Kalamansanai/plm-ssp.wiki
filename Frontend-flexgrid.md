@@ -1,8 +1,8 @@
-gridbox tanulás frontendhez:
+# gridbox tanulás frontendhez:
 
 játék linkje: https://flexboxfroggy.com/
 
-jegyzetek:  
+# jegyzetek:  
 justify-content:  
 <img width="671" alt="flex-start Az elemek a konténer bal oldalára igazodnak" src="https://user-images.githubusercontent.com/71042542/208087656-1b216047-d4ca-4f16-92bb-602d321479f9.png">
 ￼

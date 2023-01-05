@@ -41,6 +41,13 @@
  - [Material UI](https://mui.com/material-ui/getting-started/overview/): component library implementing Google's Material Design, with some nice customizability features
  - [Vite](https://vitejs.dev/): JavaScript bundler
 
+### "Documentation"
+
+ - [CompanyHierarchy screen implementation](https://github.com/Kalamansanai/plm-ssp/wiki/CompanyHiearchy-screen-implementation)
+ - [Project structure](https://github.com/Kalamansanai/plm-ssp/wiki/FE-Project-structure)
+ - [TypeScript](https://github.com/Kalamansanai/plm-ssp/wiki/FE-TypeScript)
+ - [UI design](https://github.com/Kalamansanai/plm-ssp/wiki/UI-Design)
+
 ### Fun
 
  - [Wat](https://www.destroyallsoftware.com/talks/wat)

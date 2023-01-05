@@ -2,7 +2,7 @@
 
 (tovabbiakban "CH" az egyszeruseg kedveert)
 
-![Company Hierarchy kepernyo](ch.png "Company hierarchy kepernyo")
+![Company Hierarchy kepernyo](https://github.com/anguaive/plm-ssp/blob/master/docs/ch.png "Company hierarchy kepernyo")
 
 A vallalat gyartasi infrastrukturaja egy hierarchikus strukturaba rendezheto, melynek szintjei:
  

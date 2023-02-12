@@ -34,6 +34,7 @@
  - [Official TypeScript documentation](https://www.typescriptlang.org/docs/handbook/)
  - [Flexbox Froggy](https://flexboxfroggy.com/): learn flexbox concepts interactively
  - [CSSTricks Flexbox guide](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
+ - [ReactHooks] (https://www.youtube.com/watch?v=TNhaISOUy6Q)
 
 ### Libraries & stuff
 

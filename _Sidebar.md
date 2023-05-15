@@ -12,6 +12,6 @@
     - [Processor](./Processor)
 
 - [FRONTEND]
-    - [IP locations]
+    - [IP locations] (./ip_locations)
 
 - [Calibration](./Calibration)

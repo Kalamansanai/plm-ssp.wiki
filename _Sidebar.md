@@ -11,4 +11,7 @@
     - [Architecture & main concepts](./Architecture-&-main-concepts)
     - [Processor](./Processor)
 
+- [FRONTEND]
+    - [IP locations]
+
 - [Calibration](./Calibration)
